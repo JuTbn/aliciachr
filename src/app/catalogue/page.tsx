@@ -1,7 +1,10 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
+import { ButtonLink } from "@/components/Button";
+import TextureTitle from "@/components/TextureTitle";
 
 const CATEGORIES = {
   cartes: { value: "CARTE", filter: "Cartes", label: "Carte" },
@@ -35,15 +38,34 @@ export default function CataloguePage({
   searchParams: Promise<{ categorie?: string }>;
 }) {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16">
-      <h1 className="text-5xl font-semibold">Mes créations</h1>
-      <p className="mt-6 max-w-3xl text-2xl">
-        Vous pouvez retrouver tous mes dessins en vente ici ! Ces dessins sont
-        des séries limitées. Une fois la série complètement vendue, elle ne sera
-        plus réimprimée.
-      </p>
+    <main className="mx-auto max-w-7xl px-6 py-16">
+      {/* En-tête */}
+      <header className="grid items-center gap-10 md:grid-cols-[2fr_1fr]">
+        <div>
+          <h1 className="font-serif text-5xl font-normal leading-tight md:text-7xl">
+            Mes créations
+          </h1>
+          <p className="mt-8 max-w-4xl font-serif text-2xl font-normal">
+            Vous pouvez retrouver tous mes dessins en vente ici ! Ces dessins
+            sont des séries limitées. Une fois la série complètement vendue,
+            elle ne sera plus réimprimée. En ce qui concerne les cartes, elles
+            ne sont pas numérotées, donc en nombre illimité.
+          </p>
+        </div>
 
-      <Suspense fallback={<p className="mt-16 text-xl">Chargement…</p>}>
+        {/* Dessin décoratif (optionnel) */}
+        <Image
+          src="/images/site/renard.png"
+          alt=""
+          width={600}
+          height={800}
+          className="mx-auto hidden h-auto w-64 md:block"
+        />
+      </header>
+
+      <Suspense
+        fallback={<p className="mt-16 font-serif text-2xl">Chargement…</p>}
+      >
         <CatalogueContent searchParams={searchParams} />
       </Suspense>
     </main>
@@ -70,9 +92,9 @@ async function CatalogueContent({
 
   return (
     <>
-      <nav aria-label="Catégories" className="mt-16">
-        <p className="mb-3 text-sm">Catégorie</p>
-        <ul className="flex flex-wrap gap-2">
+      <nav aria-label="Catégories" className="mt-20">
+        <p className="mb-4 font-serif text-xl">Catégorie</p>
+        <ul className="flex flex-wrap items-center gap-4">
           <FilterLink href="/catalogue" active={!activeKey}>
             Toutes
           </FilterLink>
@@ -88,19 +110,25 @@ async function CatalogueContent({
         </ul>
       </nav>
 
-      <div className="mt-16 grid gap-x-8 gap-y-20 md:grid-cols-2 lg:grid-cols-3">
-        {products.map((p) => (
-          <ProductCard
-            key={p.id}
-            slug={p.slug}
-            name={p.name}
-            categoryLabel={LABEL_BY_VALUE[p.category]}
-            priceCents={p.priceCents}
-            imageUrl={p.imageUrl}
-            soldOut={p.isLimited && p.stock === 0}
-          />
-        ))}
-      </div>
+      {products.length === 0 ? (
+        <p className="mt-20 font-serif text-2xl">
+          Aucune création dans cette catégorie pour le moment.
+        </p>
+      ) : (
+        <div className="mt-20 grid gap-x-10 gap-y-24 md:grid-cols-2 lg:grid-cols-3">
+          {products.map((p) => (
+            <ProductCard
+              key={p.id}
+              slug={p.slug}
+              name={p.name}
+              categoryLabel={LABEL_BY_VALUE[p.category]}
+              priceCents={p.priceCents}
+              imageUrl={p.imageUrl}
+              soldOut={p.isLimited && p.stock === 0}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -114,15 +142,27 @@ function FilterLink({
   active: boolean;
   children: React.ReactNode;
 }) {
+  // Filtre actif : bouton texturé, comme sur la page d'accueil
+  if (active) {
+    return (
+      <li>
+        <ButtonLink
+          href={href}
+          backgroundImage="/images/boutons/btn-2.jpg"
+          className="font-serif text-2xl font-bold"
+        >
+          {children}
+        </ButtonLink>
+      </li>
+    );
+  }
+
+  // Filtres inactifs : simple cadre fin
   return (
     <li>
       <Link
         href={href}
-        className={`block border px-4 py-2 text-lg ${
-          active
-            ? "border-stone bg-stone text-white"
-            : "border-shelf text-stone hover:border-stone"
-        }`}
+        className="inline-block border border-shelf px-6 py-2 font-serif text-2xl text-stone transition-colors hover:border-ink hover:text-ink"
       >
         {children}
       </Link>

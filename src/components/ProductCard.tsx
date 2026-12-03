@@ -25,27 +25,27 @@ export default function ProductCard({
   });
 
   return (
-    <Link href={`/catalogue/${slug}`} className="group block">
+    <Link href={`/catalogue/${slug}`} className="group block font-serif">
       {/* Visuel posé sur l'étagère grise */}
-      <div className="relative flex h-80 items-end justify-center">
-        <div className="absolute inset-x-0 bottom-0 h-14 bg-shelf" />
-        <div className="relative mb-6 h-full w-56 bg-white shadow-md transition-transform group-hover:-translate-y-1">
+      <div className="relative flex h-96 items-end justify-center">
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-shelf" />
+        <div className="relative mb-8 h-full w-64 bg-white shadow-md transition-transform duration-300 group-hover:-translate-y-2">
           <Image
             src={imageUrl}
             alt={`${name}, ${categoryLabel.toLowerCase()}`}
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-contain"
           />
         </div>
       </div>
 
-      <div className="mt-4 flex items-baseline justify-between gap-4">
+      <div className="mt-6 flex items-baseline justify-between gap-4">
         <div>
-          <h2 className="text-2xl">{name}</h2>
-          <p className="italic">{categoryLabel}</p>
+          <h2 className="text-3xl font-normal">{name}</h2>
+          <p className="mt-1 text-xl italic">{categoryLabel}</p>
         </div>
-        <p className="text-xl">{soldOut ? "Épuisé" : price}</p>
+        <p className="text-2xl">{soldOut ? "Épuisé" : price}</p>
       </div>
     </Link>
   );

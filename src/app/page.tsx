@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import { ButtonLink } from "@/components/Button";
 import CategoryStack from "@/components/CategoryStack";
 import ContactForm from "@/components/ContactForm";
+import TextureTitle from "@/components/TextureTitle";
 
 const CONTACT_EMAIL = "aliciadanse2@hotmail.fr";
 const CONTACT_HANDLE = "@aliciachr_";
@@ -17,9 +18,9 @@ export default function HomePage() {
       <section className="py-24">
         <div className="mx-auto grid items-center md:grid-cols-[2fr_1fr]">
           <div className="pl-54 ">
-            <h1 className="text-6xl font-semibold leading-tight font-serif font-normal">
+            <TextureTitle as="h1" className="font-serif text-5xl font-semibold leading-tight md:text-7xl">
               Bonjour ! Je suis Alicia Charrier
-          </h1>
+            </TextureTitle>
             <h2 className="text-5xl font-semibold leading-tight font-serif font-normal">
               <span className="font-light text-5xl">Artiste danseuse-plasticienne, <br /> illustratrice et photographe.</span>
             </h2>
@@ -48,9 +49,9 @@ export default function HomePage() {
 
       {/* 3. Aperçu des catégories */}
       <section className="mx-auto max-w-7xl py-16">
-         <h1 className="text-7xl font-semibold leading-tight font-serif font-normal">
+        <TextureTitle as="h1" className="font-serif text-5xl font-semibold leading-tight md:text-7xl">
             Illustrations
-          </h1>
+        </TextureTitle>
         <p className="text-2xl py-5 font-serif font-normal">
           Vous pouvez retrouver tous mes dessins en vente ici ! Ces dessins sont des séries limitées. Une fois la série complétement vendue,
           <br />
@@ -93,9 +94,9 @@ export default function HomePage() {
         />
 
         <div className="flex h-full flex-col justify-between">
-          <h1 className="text-6xl font-semibold font-serif">
+          <TextureTitle as="h1" className="font-serif text-5xl font-semibold leading-tight md:text-6xl">
             Livre de coloriage
-          </h1>
+          </TextureTitle>
 
           <div className="font-serif text-2xl flex justify-between py-7">
             <p>LES ANIMAUX DE LA FORÊT</p>
@@ -126,7 +127,10 @@ export default function HomePage() {
         className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2"
       >
         <div className="font-serif">
-          <h2 className="mb-10 text-4xl uppercase">Contact</h2>
+          <TextureTitle as="h1" className="font-serif text-5xl font-semibold leading-tight md:text-6xl mb-10">
+            Contact
+          </TextureTitle>
+
           <ContactForm />
           <p className="mt-12 text-right text-base">
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
