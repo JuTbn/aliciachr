@@ -29,7 +29,7 @@ export default function HomePage() {
               et grands à la préservation de chaque espèce, je dessine des animaux “environnementés”, qui sont constitués de leur habitat naturel dont l’objectif est d’allier poésie, sensibilité et pédagogie. Aussi, je crée des projets qui prennent la forme de performance, d’écrit, d’installations sonores, que vous pouvez découvrir dans mon portfolio
             </p>
             <div className="mt-20 flex justify-end">
-              <ButtonLink href="/catalogue" backgroundImage="/images/boutons/btn-1.jpg" className="text-4xl font-bold font-serif">
+              <ButtonLink href="/portfolio" backgroundImage="/images/boutons/btn-1.jpg" className="text-4xl font-bold font-serif">
                 Portfolio
               </ButtonLink>
             </div>

@@ -4,17 +4,17 @@ import path from "node:path";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { products } from "./products";
+import { seedPortfolio } from "./seed-portfolio";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
-async function main() {
-  // Vérifie que les images existent bien dans /public
+async function seedProducts() {
   const missing = products.filter(
     (p) => !fs.existsSync(path.join(process.cwd(), "public", p.imageUrl))
   );
   if (missing.length > 0) {
-    console.warn("⚠️ Images introuvables :");
+    console.warn("⚠️ Images de produits introuvables :");
     missing.forEach((p) => console.warn("  -", p.imageUrl));
   }
 
@@ -26,6 +26,11 @@ async function main() {
     });
   }
   console.log(`${products.length} produits insérés`);
+}
+
+async function main() {
+  await seedProducts();
+  await seedPortfolio(prisma);
 }
 
 main()

@@ -56,3 +56,66 @@ model OrderItem {
   quantity   Int
   priceCents Int
 }
+
+
+
+
+enum PortfolioCategory {
+  PROJET_ARTISTIQUE
+  EXPOSITION
+  MEDIATION_EAC
+  SPECTACLE_VIVANT
+}
+model Project {
+  id          Int                 @id @default(autoincrement())
+  slug        String              @unique
+  title       String
+  subtitle    String?             // ligne technique : "Performance, installation de 3 structures..."
+  categories  PortfolioCategory[]
+  period      String?             // texte libre : "Juin 2023"
+  year        Int?                // pour le tri
+  description String?             // texte long, retours à la ligne conservés
+  sortOrder   Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  images      ProjectImage[]
+  works       ProjectWork[]
+}
+
+model ProjectImage {
+  id        Int     @id @default(autoincrement())
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId Int
+  url       String
+  width     Int
+  height    Int
+  position  Int     @default(0)
+  inMosaic  Boolean @default(true) // false = visible seulement sur la fiche
+}
+
+// Œuvres présentées dans une exposition
+model ProjectWork {
+  id          Int     @id @default(autoincrement())
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   Int
+  title       String
+  subtitle    String?
+  description String?
+  position    Int     @default(0)
+}
+
+enum ExperienceKind {
+  EXPERIENCE
+  STAGE
+}
+
+// Lignes de CV de la rubrique Spectacles vivants
+model Experience {
+  id        Int            @id @default(autoincrement())
+  kind      ExperienceKind
+  title     String
+  structure String
+  place     String?
+  period    String
+  role      String
+  sortOrder Int            @default(0)
+}
