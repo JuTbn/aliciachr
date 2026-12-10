@@ -37,6 +37,8 @@ export const projects: ProjectSeed[] = [
     description: `Dans cette performance, il s'agit de l'incarnation du pholque qui vit chez moi, par le dispositif sur trois plans (le souterrain, la surface, l'aérien). Cette installation me permet de transformer ma perception du corps dans l'espace vis-à-vis d'un autre être qui y habite différemment. Les deux perceptions s'entrechoquent pour laisser place à une nouvelle version du quotidien dans ce territoire commun.`,
     images: [
         "/images/portfolio/projets_artistiques/le-pholque/le-pholque-1.JPG",
+        "/images/portfolio/projets_artistiques/le-pholque/le-pholque-2.JPG",
+        "/images/portfolio/projets_artistiques/le-pholque/le-pholque-3.JPG",
     ],
   },
   {
@@ -67,6 +69,10 @@ export const projects: ProjectSeed[] = [
                   dimensions et donc un nouveau seuil.`,
     images: [
       "/images/portfolio/projets_artistiques/thigmomorphogénèse/THIGMOMORPHOGENESE_2_2.jpg",
+      "/images/portfolio/projets_artistiques/thigmomorphogénèse/THIGMOMORPHOGENESE_2_3.jpg",
+      "/images/portfolio/projets_artistiques/thigmomorphogénèse/THIGMOMORPHOGENESE_2_4.jpg",
+      "/images/portfolio/projets_artistiques/thigmomorphogénèse/THIGMOMORPHOGENESE_2_5.jpg",
+      "/images/portfolio/projets_artistiques/thigmomorphogénèse/THIGMOMORPHOGENESE_2_6.jpg",
     ],
   },
   {
@@ -87,9 +93,8 @@ export const projects: ProjectSeed[] = [
       "/images/portfolio/projets_artistiques/aux-4-points/aux-4-points.jpg",
     ],
   },
-
   {
-    slug: "jai-donne-rendez-vous-au-vent-1",
+    slug: "jai-donne-rendez-vous-au-vent",
     title: "J'ai donné rendez-vous au vent",
     subtitle: "Série de prélèvements de l'écriture du vent, de ses diverses puissances d’écriture, par le mouvement déclenché de la branche, prélèvements sur papier carbone puis transferts sur plaque de bois, pyrogravure.",
     categories: ["PROJET_ARTISTIQUE"],
@@ -113,6 +118,8 @@ export const projects: ProjectSeed[] = [
                   Pour lui danser son langage chorégraphique.`,
     images: [
       "/images/portfolio/projets_artistiques/jai-donne-rendez-vous-au-vent/jai-donne-rendez-vous-au-vent-1.jpg",
+      "/images/portfolio/projets_artistiques/jai-donne-rendez-vous-au-vent/jai-donne-rendez-vous-au-vent-2.jpg",
+      "/images/portfolio/projets_artistiques/jai-donne-rendez-vous-au-vent/jai-donne-rendez-vous-au-vent-3.jpg",
     ],
   },
   {
@@ -127,6 +134,7 @@ export const projects: ProjectSeed[] = [
                   dessiné.`,
     images: [
       "/images/portfolio/projets_artistiques/marcher-dans-loreille-de-la-foret/marcher-dans-loreille-de-la-foret.jpg",
+      "/images/portfolio/projets_artistiques/marcher-dans-loreille-de-la-foret/OREILLE-3.png",
     ],
   },
   {
@@ -138,6 +146,20 @@ export const projects: ProjectSeed[] = [
                   prélevée afin de me sentir en contact avec l'environnement où je me situe.`,
     images: [
       "/images/portfolio/projets_artistiques/notations-sonores/notations-sonores-DNSEP.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-1-salle-A5.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-2-patio-279-O.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-3-escaliers-arsenal.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-3-escaliers-arsenal.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-4-angle-ecole.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-5-fox-coffee.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-6-st-pierre-aux-nonnains.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-7-tribunal.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-8-salle-A5-324-NO.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-9-jardin-botanique.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-10-garage-saint-julien.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-11-balcon-vincent-raspail-la-garde.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-12-la-gueriniere-ile-de-noirmoutier.jpg",
+      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-13-le-pholque.jpg",
     ],
   },
   {
@@ -151,6 +173,11 @@ export const projects: ProjectSeed[] = [
                   galerie d'exposition de l’ÉSAL.`,
     images: [
       "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-1.jpg",
+      "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-2.jpg",
+      "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-3.jpg",
+      "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-4.jpg",
+      "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-5.jpg",
+      "/images/portfolio/projets_artistiques/objet-de-seduction/objet-de-seduction-6.jpg",
     ],
   },
   {
@@ -199,7 +226,10 @@ export const projects: ProjectSeed[] = [
       },
     ],
     images: [
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/dissonances/affiche-exposition-dissonances-liminal-4.jpg",
       "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/dissonances/safe-place/safe-place.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/dissonances/WASSATA/wassata.jpg",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/dissonances/WASSATA/wassata-2.jpg",
     ],
   },
   {
@@ -209,10 +239,15 @@ export const projects: ProjectSeed[] = [
     categories: ["PROJET_ARTISTIQUE"],
     description: `La motion du silence est une performance dansée in situ improvisée, où le corps réagit à la tension du geste de l'autre pour transformer le paysage vu en un paysage vécu.`,
     images: [
-      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-1.JPG",],
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/final-poster-FR.png",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-1.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-2.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-3.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-4.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-5.JPG",
+      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/motion-of-silence/wassata-2/wassata-2-6.JPG",
+    ],
   },
-
-
   {
     slug: "a-la-rencontre-de-territoires-communs-de-territoires-danses",
     title: "À la rencontre des territoires communs : des territoires dansés",
@@ -237,7 +272,7 @@ export const projects: ProjectSeed[] = [
                   matériau malléable.
                   `,
     images: [
-      "/images/portfolio/projets_artistiques/Projets-collectif-Liminal-4/a-la-rencontre-de-territoires-communs-de-territoires-danses/a-la-rencontre-de-territoires-communs-de-territoires-danses.jpg",
+      "/images/portfolio/projets_eac_mediation/a-la-rencontre-de-territoires-communs-de-territoires-danses/a-la-rencontre-de-territoires-communs-de-territoires-danses.jpg",
     ],
   },
   {
@@ -247,11 +282,20 @@ export const projects: ProjectSeed[] = [
     categories: ["MEDIATION_EAC"],
     description: `Cette fresque est un projet participatif construit de plusieurs objectifs : rendre ce couloir plus vivant et joyeux pour les jeunes et le personnel, faire participer les jeunes en peinture, avoir un accompagnement pédagogique et adapté à leurs besoins sensibles.`,
     images: [
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-8.jpg",
       "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-1.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-2.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-3.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-4.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-5.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-6.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-7.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-9.jpg",
+      "/images/portfolio/projets_eac_mediation/Projet-Fresque-murale-de-la-foret-IME/projet-fresque-murale-de-la-foret-IME-10.jpg",
     ],
   },
   {
-    slug: "projet-TER-ma-forêt-argonne",
+    slug: "projet-TER-ma-foret-argonne",
     title: "Projet Terre Ma Forêt d'Argonne. EAC",
     subtitle: " (Les Hauts-de-Chée, Meuse, avec les écoles de Clermont-en- Argonne, Varennes, Montfaucon, Génicourt)",
     categories: ["MEDIATION_EAC"],
@@ -262,7 +306,18 @@ export const projects: ProjectSeed[] = [
                   constituent la photographie mais aussi l'expérience du terrain, à savoir, quel comportement
                   adopter en forêt afin de ne pas avoir un impact négatif sur le vivant.`,
     images: [
-      "/images/portfolio/projets_eac_mediation/projet-TER-ma-forêt-argonne/projet-TER-ma-forêt-argonne-1.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-1.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-2.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-3.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-4.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-5.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-6.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-7.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-8.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-9.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-10.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-11.jpeg",
+      "/images/portfolio/projets_eac_mediation/projet-TER-ma-foret-argonne/projet-TER-ma-foret-argonne-12.jpeg",
     ],
   },
   {
@@ -287,6 +342,18 @@ export const projects: ProjectSeed[] = [
                   espace sec. Elle a été conçue et créée par moi-même.`,
     images: [
       "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-1.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-2.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-3.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-4.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-5.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-6.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-7.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-8.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-9.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-10.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-11.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-12.jpeg",
+      "/images/portfolio/spectacles_vivants/tetracorps/tetracorps-13.jpeg",
     ],
   },
 ];
