@@ -41,15 +41,18 @@ async function PortfolioContent({
       ? (categorie as PortfolioKey)
       : undefined;
 
-  const images = await prisma.projectImage.findMany({
+  // Un projet = une tuile, avec sa première photo comme couverture
+  const projects = await prisma.project.findMany({
     where: {
-      inMosaic: true,
-      project: activeKey
+      images: { some: {} }, // ignore les projets sans photo
+      ...(activeKey
         ? { categories: { has: PORTFOLIO_CATEGORIES[activeKey].value } }
-        : undefined,
+        : {}),
     },
-    include: { project: { select: { slug: true, title: true } } },
-    orderBy: [{ project: { sortOrder: "asc" } }, { position: "asc" }],
+    include: {
+      images: { orderBy: { position: "asc" }, take: 1 },
+    },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
   });
 
   return (
@@ -79,31 +82,35 @@ async function PortfolioContent({
         </ul>
       </nav>
 
-      {images.length === 0 ? (
+      {projects.length === 0 ? (
         <p className="mt-20 text-2xl">
-          Aucune photo dans cette rubrique pour le moment.
+          Aucun projet dans cette rubrique pour le moment.
         </p>
       ) : (
         <div className="mt-20 columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
-          {images.map((img) => (
-            <Link
-              key={img.id}
-              href={`/portfolio/${img.project.slug}`}
-              className="group relative mb-4 block break-inside-avoid overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <Image
-                src={img.url}
-                alt={img.project.title}
-                width={img.width}
-                height={img.height}
-                sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 flex items-end bg-black/40 p-4 text-3xl text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                {img.project.title}
-              </span>
-            </Link>
-          ))}
+          {projects.map((p) => {
+            const cover = p.images[0];
+            if (!cover) return null;
+            return (
+              <Link
+                key={p.id}
+                href={`/portfolio/${p.slug}`}
+                className="group relative mb-4 block break-inside-avoid overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Image
+                  src={cover.url}
+                  alt={p.title}
+                  width={cover.width}
+                  height={cover.height}
+                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 flex items-end bg-black/40 p-4 text-3xl text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  {p.title}
+                </span>
+              </Link>
+            );
+          })}
         </div>
       )}
 
