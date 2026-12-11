@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { ButtonLink } from "@/components/Button";
 import TextureTitle from "@/components/TextureTitle";
+import AddToCartButton from "@/components/AddToCartButton";
+import { MAX_PER_ITEM, formatPrice } from "@/lib/shop";
 
 const CATEGORY_LABELS: Record<string, string> = {
   CARTE: "Carte",
@@ -13,7 +14,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   LIVRE_COLORIAGE: "Livre de coloriage",
 };
 
-// Même texture que les boutons de l'accueil
 const TEXTURE = "/images/boutons/btn-1.jpg";
 
 export default function ProductPage({
@@ -45,18 +45,11 @@ async function ProductContent({
   const { slug } = await params;
 
   const product = await prisma.product.findUnique({ where: { slug } });
-
-  // Aucun produit avec ce slug : affiche la page 404
   if (!product) notFound();
-
-  const price = (product.priceCents / 100).toLocaleString("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 0,
-  });
 
   const soldOut = product.isLimited && product.stock === 0;
   const categoryLabel = CATEGORY_LABELS[product.category];
+  const maxQuantity = Math.min(product.stock ?? MAX_PER_ITEM, MAX_PER_ITEM);
 
   return (
     <article className="mt-16 grid items-center gap-16 md:grid-cols-2">
@@ -77,12 +70,11 @@ async function ProductContent({
 
       {/* Informations */}
       <div>
-        {/* Titre avec la bande texturée de la maquette */}
         <TextureTitle
-            as="h1"
-            className="font-serif text-5xl font-normal leading-tight md:text-7xl"
-            >
-            {product.name}
+          as="h1"
+          className="text-5xl font-normal leading-tight md:text-7xl"
+        >
+          {product.name}
         </TextureTitle>
 
         <p className="mt-4 text-3xl italic">{categoryLabel}</p>
@@ -109,16 +101,19 @@ async function ProductContent({
           )}
         </dl>
 
-        <p className="mt-12 text-6xl">{soldOut ? "Épuisé" : price}</p>
+        <p className="mt-12 text-6xl">
+          {soldOut ? "Épuisé" : formatPrice(product.priceCents)}
+        </p>
 
-        {/* TODO : brancher sur le panier (étape suivante) */}
-        <ButtonLink
-          href="/contact"
-          backgroundImage="/images/boutons/btn-1.jpg"
-          className="text-2xl font-bold font-serif"
-        >
-          Ajouter au panier
-        </ButtonLink>
+        <AddToCartButton
+          slug={product.slug}
+          name={product.name}
+          priceCents={product.priceCents}
+          imageUrl={product.imageUrl}
+          maxQuantity={maxQuantity}
+          soldOut={soldOut}
+          texture={TEXTURE}
+        />
       </div>
     </article>
   );

@@ -37,14 +37,32 @@ model Product {
   orderItems  OrderItem[]
 }
 
+enum OrderStatus {
+  PENDING   // paiement en cours, stock réservé
+  PAID
+  SHIPPED
+  EXPIRED   // paiement abandonné, stock remis en vente
+  CANCELLED
+}
+
 model Order {
-  id              Int         @id @default(autoincrement())
-  stripeSessionId String      @unique
-  email           String
-  totalCents      Int
-  status          String      @default("PENDING")
-  createdAt       DateTime    @default(now())
-  items           OrderItem[]
+  id                 Int         @id @default(autoincrement())
+  stripeSessionId    String?     @unique
+  status             OrderStatus @default(PENDING)
+  email              String?
+  customerName       String?
+  shippingName       String?
+  shippingLine1      String?
+  shippingLine2      String?
+  shippingPostalCode String?
+  shippingCity       String?
+  shippingCountry    String?
+  subtotalCents      Int
+  shippingCents      Int         @default(0)
+  totalCents         Int
+  createdAt          DateTime    @default(now())
+  paidAt             DateTime?
+  items              OrderItem[]
 }
 
 model OrderItem {
@@ -104,7 +122,7 @@ model ProjectWork {
 }
 
 enum ExperienceKind {
-  EXPERIENCE
+  EXPERIENCEF
   STAGE
 }
 
