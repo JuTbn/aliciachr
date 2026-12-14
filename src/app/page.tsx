@@ -26,7 +26,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-20 text-3xl font-serif font-normal">
               Je travaille sur les questions de cohabitation entre tous les êtres de notre planète (animaux, végétaux et humains). Afin de sensibiliser petits 
-              et grands à la préservation de chaque espèce, je dessine des animaux “environnementés”, qui sont constitués de leur habitat naturel dont l’objectif est d’allier poésie, sensibilité et pédagogie. Aussi, je crée des projets qui prennent la forme de performance, d’écrit, d’installations sonores, que vous pouvez découvrir dans mon portfolio
+              et grands à la préservation de chaque espèce, je dessine des végétaux humanoïdes, des animaux “environnementés”, qui sont constitués de leur habitat naturel dont l’objectif est d’allier poésie, sensibilité et pédagogie. Aussi, je crée des projets qui prennent la forme de performance, d’écrit, d’installations sonores, que vous pouvez découvrir dans mon portfolio.
             </p>
             <div className="mt-20 flex justify-end">
               <ButtonLink href="/portfolio" backgroundImage="/images/boutons/btn-1.jpg" className="text-4xl font-bold font-serif">
