@@ -7,16 +7,16 @@ export default function Footer() {
     <footer className="relative isolate mt-16 overflow-hidden">
       {/* Écorce vue de profil : on garde le haut, là où se trouve le bord déchiré */}
       <Image
-        src="/images/site/ecorce-footer.png"
+        src="/images/site/ecorce-footer-x.png"
         alt=""
         fill
         sizes="100vw"
-        className="-z-10 object-cover object-[center_15%] opacity-20"
+        className="object-cover object-[center_20%] opacity-20"
       />
 
       <nav
         aria-label="Informations légales"
-        className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-2 px-6 pb-8 pt-40 font-serif text-lg md:pt-56"
+        className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-2 px-6 pb-8 pt-10 font-serif text-lg md:pt-20"
       >
         <Link href="/mentions-legales" className="hover:underline">
           Mentions légales
