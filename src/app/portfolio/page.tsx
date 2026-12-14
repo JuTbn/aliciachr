@@ -8,6 +8,15 @@ import { PORTFOLIO_CATEGORIES, type PortfolioKey } from "@/lib/portfolio";
 // Remplace par une texture PNG à bords déchirés (fond transparent)
 const FILTER_TEXTURE = "/images/boutons/btn-1.jpg";
 
+// « Tous » en premier, puis les cinq rubriques
+const FILTERS: { key: PortfolioKey | null; label: string }[] = [
+  { key: null, label: "Tous" },
+  ...(Object.keys(PORTFOLIO_CATEGORIES) as PortfolioKey[]).map((key) => ({
+    key,
+    label: PORTFOLIO_CATEGORIES[key].label,
+  })),
+];
+
 export default function PortfolioPage({
   searchParams,
 }: {
@@ -39,7 +48,7 @@ async function PortfolioContent({
   const activeKey =
     categorie && Object.hasOwn(PORTFOLIO_CATEGORIES, categorie)
       ? (categorie as PortfolioKey)
-      : undefined;
+      : null;
 
   // Un projet = une tuile, avec sa première photo comme couverture
   const projects = await prisma.project.findMany({
@@ -59,13 +68,14 @@ async function PortfolioContent({
     <>
       <nav aria-label="Rubriques du portfolio" className="mt-16">
         <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
-          {(Object.keys(PORTFOLIO_CATEGORIES) as PortfolioKey[]).map((key) => {
-            const active = activeKey === key;
+          {FILTERS.map(({ key, label }) => {
+            const active = key === activeKey;
             return (
-              <li key={key}>
+              <li key={key ?? "tous"}>
                 <Link
-                  // Un clic sur le filtre actif le désactive
-                  href={active ? "/portfolio" : `/portfolio?categorie=${key}`}
+                  href={key ? `/portfolio?categorie=${key}` : "/portfolio"}
+                  // Évite de remonter en haut de page à chaque changement de filtre
+                  scroll={false}
                   aria-current={active ? "true" : undefined}
                   className={`inline-block bg-cover bg-center px-10 py-4 text-2xl transition-opacity ${
                     active
@@ -74,7 +84,7 @@ async function PortfolioContent({
                   }`}
                   style={{ backgroundImage: `url(${FILTER_TEXTURE})` }}
                 >
-                  {PORTFOLIO_CATEGORIES[key].label}
+                  {label}
                 </Link>
               </li>
             );
@@ -94,7 +104,11 @@ async function PortfolioContent({
             return (
               <Link
                 key={p.id}
-                href={`/portfolio/${p.slug}`}
+                href={
+                  activeKey
+                    ? `/portfolio/${p.slug}?from=${activeKey}`
+                    : `/portfolio/${p.slug}`
+                }
                 className="group relative mb-4 block break-inside-avoid overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <Image

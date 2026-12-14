@@ -4,26 +4,56 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import TextureTitle from "@/components/TextureTitle";
 import ProjectCarousel from "@/components/ProjectCarousel";
-import { LABEL_BY_VALUE } from "@/lib/portfolio";
+import { LABEL_BY_VALUE, PORTFOLIO_CATEGORIES } from "@/lib/portfolio";
+
+const BACK_LINK_CLASS =
+  "text-2xl underline underline-offset-4 transition-opacity hover:opacity-60";
 
 export default function ProjectPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ from?: string }>;
 }) {
   return (
     <main className="mx-auto max-w-7xl px-6 py-16 font-serif">
-      <Link
-        href="/portfolio"
-        className="text-2xl underline underline-offset-4 transition-opacity hover:opacity-60"
+      {/* Pendant la lecture de l'URL, on affiche déjà le lien générique */}
+      <Suspense
+        fallback={
+          <Link href="/portfolio" className={BACK_LINK_CLASS}>
+            ← Retour au portfolio
+          </Link>
+        }
       >
-        ← Retour au portfolio
-      </Link>
+        <BackLink searchParams={searchParams} />
+      </Suspense>
 
       <Suspense fallback={<p className="mt-16 text-2xl">Chargement…</p>}>
         <ProjectContent params={params} />
       </Suspense>
     </main>
+  );
+}
+
+async function BackLink({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string }>;
+}) {
+  const { from } = await searchParams;
+
+  // On ne reprend la valeur que si c'est une vraie catégorie du portfolio
+  const key =
+    from && Object.hasOwn(PORTFOLIO_CATEGORIES, from) ? from : null;
+
+  return (
+    <Link
+      href={key ? `/portfolio?categorie=${key}` : "/portfolio"}
+      className={BACK_LINK_CLASS}
+    >
+      ← Retour au portfolio
+    </Link>
   );
 }
 
