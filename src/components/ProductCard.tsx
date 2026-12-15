@@ -27,15 +27,16 @@ export default function ProductCard({
   return (
     <Link href={`/catalogue/${slug}`} className="group block font-serif">
       {/* Visuel posé sur l'étagère grise */}
-      <div className="relative flex h-96 items-end justify-center">
+      <div className="relative flex h-96 items-end justify-center px-4">
         <div className="absolute inset-x-0 bottom-0 h-16 bg-shelf" />
-        <div className="relative mb-8 h-full w-64 bg-white shadow-md transition-transform duration-300 group-hover:-translate-y-2">
+        <div className="relative z-10 mb-8 flex items-end justify-center shadow-md transition-transform duration-300 group-hover:-translate-y-2">
           <Image
             src={imageUrl}
             alt={`${name}, ${categoryLabel.toLowerCase()}`}
-            fill
+            width={600}
+            height={600}
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-contain"
+            className="h-auto max-h-80 w-auto max-w-64 object-contain object-bottom"
           />
         </div>
       </div>
