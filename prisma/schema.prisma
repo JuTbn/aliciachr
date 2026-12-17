@@ -69,6 +69,8 @@ model Order {
   billingPostalCode  String?
   billingCity        String?
   billingCountry     String?
+  customerEmailSentAt DateTime?
+  artistEmailSentAt   DateTime?
 }
 
 model OrderItem {

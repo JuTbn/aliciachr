@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { markOrderPaid, releaseOrder } from "@/lib/orders";
+import { sendOrderEmails } from "@/lib/order-emails";
 
 export async function POST(request: Request) {
   // Stripe signe les octets exacts envoyés : il faut lire le corps en texte brut
@@ -24,7 +25,10 @@ export async function POST(request: Request) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session;
-        if (session.payment_status === "paid") await markOrderPaid(session);
+        if (session.payment_status === "paid") {
+          await markOrderPaid(session);
+          await sendOrderEmails(Number(session.client_reference_id));
+        }
         break;
       }
       case "checkout.session.expired": {
