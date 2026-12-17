@@ -63,6 +63,12 @@ model Order {
   createdAt          DateTime    @default(now())
   paidAt             DateTime?
   items              OrderItem[]
+  phone              String?
+  billingLine1       String?
+  billingLine2       String?
+  billingPostalCode  String?
+  billingCity        String?
+  billingCountry     String?
 }
 
 model OrderItem {

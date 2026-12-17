@@ -50,6 +50,8 @@ export async function POST(request: Request) {
           product_data: { name: l.name },
         },
       })),
+      billing_address_collection: "required",
+      phone_number_collection: { enabled: true },
       shipping_address_collection: { allowed_countries: SHIPPING.countries },
       shipping_options: [
         {

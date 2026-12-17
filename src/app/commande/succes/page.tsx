@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { stripe } from "@/lib/stripe";
 import TextureTitle from "@/components/TextureTitle";
 import ClearCart from "@/components/ClearCart";
@@ -31,6 +32,9 @@ async function Confirmation({
 }: {
   searchParams: Promise<{ session_id?: string }>;
 }) {
+  // L'appel à Stripe ne doit se faire qu'à la requête, jamais pendant le prérendu
+  await connection();
+
   const { session_id } = await searchParams;
   const session = session_id ? await getSession(session_id) : null;
 
@@ -38,7 +42,10 @@ async function Confirmation({
     return (
       <>
         <p className="text-2xl">Aucune commande à afficher.</p>
-        <Link href="/catalogue" className="mt-6 inline-block text-2xl underline underline-offset-4">
+        <Link
+          href="/catalogue"
+          className="mt-6 inline-block text-2xl underline underline-offset-4"
+        >
           Retour au catalogue
         </Link>
       </>
@@ -49,12 +56,15 @@ async function Confirmation({
   if (session.payment_status !== "paid") {
     return (
       <>
-        <TextureTitle as="h1" className="text-5xl font-normal leading-tight md:text-7xl">
+        <TextureTitle
+          as="h1"
+          className="text-5xl font-normal leading-tight md:text-7xl"
+        >
           Paiement en attente
         </TextureTitle>
         <p className="mt-10 text-2xl">
-          Votre paiement n&apos;est pas encore confirmé. Si vous avez été débité, la
-          commande sera validée dans quelques instants.
+          Votre paiement n&apos;est pas encore confirmé. Si vous avez été débité,
+          la commande sera validée dans quelques instants.
         </p>
       </>
     );
@@ -65,7 +75,10 @@ async function Confirmation({
   return (
     <>
       <ClearCart />
-      <TextureTitle as="h1" className="text-5xl font-normal leading-tight md:text-7xl">
+      <TextureTitle
+        as="h1"
+        className="text-5xl font-normal leading-tight md:text-7xl"
+      >
         Merci !
       </TextureTitle>
       <p className="mt-10 text-3xl">Votre paiement est confirmé.</p>
@@ -74,7 +87,10 @@ async function Confirmation({
         {email ? ` Contact : ${email}.` : ""}
       </p>
       {/* TODO : envoyer un e-mail de confirmation (Resend) */}
-      <Link href="/catalogue" className="mt-10 inline-block text-2xl underline underline-offset-4">
+      <Link
+        href="/catalogue"
+        className="mt-10 inline-block text-2xl underline underline-offset-4"
+      >
         Retour au catalogue
       </Link>
     </>
