@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
+import CartLink from "@/components/CartLink";
 import Footer from "@/components/Footer";
 import "./globals.css";
 import SiteMenu from "@/components/SiteMenu";
