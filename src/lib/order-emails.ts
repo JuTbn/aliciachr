@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
 import { artistEmail, customerEmail } from "@/lib/email-templates";
 
-function getResend() {
+export function getResend() {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY manquante dans .env");
   return new Resend(key);
@@ -117,3 +117,6 @@ export async function sendOrderEmails(orderId: number) {
   const failure = results.find((r) => r.status === "rejected");
   if (failure && failure.status === "rejected") throw failure.reason;
 }
+
+
+

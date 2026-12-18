@@ -207,3 +207,46 @@ export function artistEmail(order: EmailOrder) {
     text,
   };
 }
+
+
+
+/** E-mail reçu par l'artiste quand un visiteur utilise le formulaire de contact */
+export function contactEmail(m: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  subject: string;
+  message: string;
+}) {
+  const fullName = `${m.firstName} ${m.lastName}`;
+  // Évite tout retour à la ligne dans l'objet de l'e-mail
+  const singleLineSubject = m.subject.replace(/\s+/g, " ").trim();
+
+  const html = layout(`
+    <p style="font-size:24px;margin-bottom:0;"><strong>Nouveau message depuis le site</strong></p>
+    <p style="margin-bottom:4px;"><strong>De</strong></p>
+    <p style="margin-top:0;">${escapeHtml(fullName)}<br><a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a></p>
+    <p style="margin-bottom:4px;"><strong>Objet</strong></p>
+    <p style="margin-top:0;">${escapeHtml(singleLineSubject)}</p>
+    <p style="margin-bottom:4px;"><strong>Message</strong></p>
+    <p style="margin-top:0;white-space:pre-wrap;">${escapeHtml(m.message)}</p>
+    <p style="font-size:14px;color:#757575;">Répondez directement à cet e-mail pour écrire à ${escapeHtml(m.firstName)}.</p>
+  `);
+
+  const text = [
+    "Nouveau message depuis le site",
+    "",
+    `De : ${fullName} <${m.email}>`,
+    `Objet : ${singleLineSubject}`,
+    "",
+    m.message,
+    "",
+    "Répondez directement à cet e-mail pour écrire à l'expéditeur.",
+  ].join("\n");
+
+  return {
+    subject: `[Site] ${singleLineSubject}`,
+    html,
+    text,
+  };
+}
