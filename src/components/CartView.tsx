@@ -69,13 +69,14 @@ export default function CartView() {
             key={item.slug}
             className="grid grid-cols-[6rem_1fr] items-center gap-x-6 gap-y-3 py-6 md:grid-cols-[6rem_1fr_auto_auto]"
           >
-            <div className="relative h-32 w-24 bg-white shadow-sm">
+            <div className="flex h-32 w-24 items-end justify-center">
               <Image
                 src={item.imageUrl}
-                alt=""
-                fill
+                alt={item.name}
+                width={192}
+                height={192}
                 sizes="96px"
-                className="object-contain"
+                className="h-auto max-h-32 w-auto max-w-24 object-contain object-bottom shadow-sm"
               />
             </div>
 
