@@ -408,5 +408,15 @@ export const products = [
     size: "A5",
     stock: 10,
     isLimited: true,
+  },
+  {
+    slug: "livre-de-coloriage",
+    name: "Livre de Coloriage",
+    category: "LIVRE_COLORIAGE",
+    priceCents: 3000,
+    imageUrl: "/images/livre-coloriage/IMG_5548.jpeg",
+    size: "21x25cm",
+    stock: 10,
+    isLimited: true,
   }
 ] as const;

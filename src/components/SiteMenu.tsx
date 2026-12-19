@@ -6,9 +6,9 @@ import Link from "next/link";
 import TextureTitle from "@/components/TextureTitle";
 
 const ITEMS = [
-  { href: "/", label: "Accueil", image: "/images/menu/p11.jpg" },
+  { href: "/", label: "Accueil", image: "/images/menu/tournesol-nb-marge.png" },
   { href: "/portfolio", label: "Portfolio", image: "/images/menu/portfolio-3.jpg" },
-  { href: "/catalogue", label: "Catalogue", image: "/images/menu/t.png" },
+  { href: "/catalogue", label: "Mes créations", image: "/images/menu/mes-creations.jpeg" },
   { href: "/#contact", label: "Contact", image: "/images/menu/fourmi.png" },
 ] as const;
 

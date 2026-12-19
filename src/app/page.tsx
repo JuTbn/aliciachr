@@ -58,7 +58,7 @@ export default function HomePage() {
           elle ne sera plus réimprimée. En ce qui concerne les cartes, elles ne sont pas numérotées, donc en nombre illimité.
         </p>
         <div className="mt-6">
-          <ButtonLink href="/catalogue" backgroundImage="/images/boutons/btn-2.jpg" className="text-4xl font-bold font-serif">Catalogue</ButtonLink>
+          <ButtonLink href="/catalogue" backgroundImage="/images/boutons/btn-2.jpg" className="text-4xl font-bold font-serif">Mes créations</ButtonLink>
         </div>
 
         <div className="mt-16 grid py-5 grid-cols-3 gap-0">
@@ -115,7 +115,7 @@ export default function HomePage() {
               backgroundImage="/images/boutons/btn-3.jpg"
               className="text-4xl font-bold font-serif"
             >
-              Catalogue
+              Commander
             </ButtonLink>
           </div>
         </div>

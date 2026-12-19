@@ -139,7 +139,7 @@ async function ExperienceList() {
   });
 
   const groups = [
-    { kind: "EXPERIENCE", heading: "Expériences" },
+    { kind: "EXPERIENCE", heading: "Autres expériences" },
     { kind: "STAGE", heading: "Stages" },
   ] as const;
 
