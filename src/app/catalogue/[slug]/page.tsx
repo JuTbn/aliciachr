@@ -54,17 +54,17 @@ async function ProductContent({
   return (
     <article className="mt-16 grid items-center gap-16 md:grid-cols-2">
       {/* Visuel posé sur l'étagère grise */}
-      <div className="relative flex h-[36rem] items-end justify-center px-4">
+      <div className="relative flex h-[28rem] items-end justify-center px-4 md:h-[36rem]">
         <div className="absolute inset-x-0 bottom-0 h-20 bg-shelf" />
-        <div className="relative z-10 mb-10 flex max-h-[calc(100%-2.5rem)] max-w-full items-end justify-center shadow-md">
+        {/* Boîte à hauteur définie : l'image s'y adapte sans jamais déborder */}
+        <div className="relative z-10 mb-10 h-[calc(100%-2.5rem)] w-full">
           <Image
             src={product.imageUrl}
             alt={`${product.name}, ${categoryLabel.toLowerCase()}`}
-            width={800}
-            height={800}
+            fill
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto max-h-[calc(100%-2.5rem)] w-auto max-w-full object-contain object-bottom"
+            className="object-contain object-bottom drop-shadow-lg"
           />
         </div>
       </div>

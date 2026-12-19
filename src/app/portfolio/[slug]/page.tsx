@@ -96,12 +96,11 @@ async function ProjectContent({
         </TextureTitle>
 
         <p className="mt-4 text-3xl italic">
-          {project.categories.map((c) => LABEL_BY_VALUE[c]).join(" · ")}
-          {project.period ? ` — ${project.period}` : ""}
+          {project.period ? `${project.period}` : ""}
         </p>
 
         {project.subtitle && (
-          <p className="mt-8 max-w-3xl text-2xl">{project.subtitle}</p>
+          <p className="mt-8 max-w-3xl text-2xl italic">{project.subtitle}</p>
         )}
 
         {project.description && (
@@ -114,7 +113,9 @@ async function ProjectContent({
       {/* 3. Œuvres présentées */}
       {project.works.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-4xl">Œuvres présentées</h2>
+          <h2 className="text-4xl">
+            {project.works.length === 1 ? "Œuvre présentée" : "Œuvres présentées"}
+          </h2>
           <ul className="mt-8 space-y-10">
             {project.works.map((w) => (
               <li key={w.id} className="max-w-3xl">
