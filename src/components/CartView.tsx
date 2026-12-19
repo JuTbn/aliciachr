@@ -138,6 +138,11 @@ export default function CartView() {
           Frais de port : {formatPrice(SHIPPING.cents)} (France), ajoutés à l&apos;étape du
           paiement.
         </p>
+        <p className="mt-2 text-lg">
+          <Link href="/cgv" className="underline underline-offset-4">
+            Conditions générales de vente
+          </Link>
+        </p>
 
         {error && (
           <p role="alert" className="mt-6 text-2xl text-red-800">

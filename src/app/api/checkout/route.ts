@@ -62,6 +62,15 @@ export async function POST(request: Request) {
           },
         },
       ],
+      consent_collection: { terms_of_service: "required" },
+      custom_text: {
+        terms_of_service_acceptance: {
+          message: `J'ai lu et j'accepte les [conditions générales de vente](${siteUrl}/cgv).`,
+        },
+        submit: {
+          message: "Ceci est une commande avec obligation de paiement.",
+        },
+      },
       success_url: `${siteUrl}/commande/succes?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/panier`,
     });

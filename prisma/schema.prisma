@@ -12,7 +12,6 @@ datasource db {
   provider = "postgresql"
 }
 
-
 enum Category {
   CARTE
   ILLUSTRATION_COULEUR
@@ -35,6 +34,7 @@ model Product {
   theme       String?
   createdAt   DateTime    @default(now())
   orderItems  OrderItem[]
+  termsAcceptedAt DateTime?
 }
 
 enum OrderStatus {

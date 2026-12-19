@@ -132,6 +132,7 @@ export async function markOrderPaid(session: Stripe.Checkout.Session) {
       shippingCountry: address?.country ?? null,
       shippingCents: session.total_details?.amount_shipping ?? 0,
       totalCents: session.amount_total ?? 0,
+      termsAcceptedAt: session.consent?.terms_of_service === "accepted" ? new Date() : null,
     },
   });
 }

@@ -26,6 +26,7 @@ export default function RootLayout({
     <html lang="fr" className={cormorant.variable}>
       <body className="flex min-h-screen flex-col bg-paper font-serif text-ink antialiased">
         <SiteMenu />
+        <CartLink />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>
