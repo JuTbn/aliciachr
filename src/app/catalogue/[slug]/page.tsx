@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import TextureTitle from "@/components/TextureTitle";
 import AddToCartButton from "@/components/AddToCartButton";
+import ProductCarousel from "@/components/ProductCarousel";
 import { MAX_PER_ITEM, formatPrice } from "@/lib/shop";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -44,30 +44,30 @@ async function ProductContent({
 }) {
   const { slug } = await params;
 
-  const product = await prisma.product.findUnique({ where: { slug } });
+  const product = await prisma.product.findUnique({
+    where: { slug },
+    include: { images: { orderBy: { position: "asc" } } },
+  });
   if (!product) notFound();
 
   const soldOut = product.isLimited && product.stock === 0;
   const categoryLabel = CATEGORY_LABELS[product.category];
   const maxQuantity = Math.min(product.stock ?? MAX_PER_ITEM, MAX_PER_ITEM);
 
+  // Photo principale d'abord, puis les photos supplémentaires
+  const urls = [product.imageUrl, ...product.images.map((img) => img.url)];
+  const slides = urls.map((url, i) => ({
+    url,
+    alt:
+      urls.length > 1
+        ? `${product.name}, ${categoryLabel.toLowerCase()}, photo ${i + 1}`
+        : `${product.name}, ${categoryLabel.toLowerCase()}`,
+  }));
+
   return (
     <article className="mt-16 grid items-center gap-16 md:grid-cols-2">
-      {/* Visuel posé sur l'étagère grise */}
-      <div className="relative flex h-[28rem] items-end justify-center px-4 md:h-[36rem]">
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-shelf" />
-        {/* Boîte à hauteur définie : l'image s'y adapte sans jamais déborder */}
-        <div className="relative z-10 mb-10 h-[calc(100%-2.5rem)] w-full">
-          <Image
-            src={product.imageUrl}
-            alt={`${product.name}, ${categoryLabel.toLowerCase()}`}
-            fill
-            priority
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-contain object-bottom drop-shadow-lg"
-          />
-        </div>
-      </div>
+      {/* Photos du produit */}
+      <ProductCarousel slides={slides} />
 
       {/* Informations */}
       <div>

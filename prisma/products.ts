@@ -1,4 +1,23 @@
-export const products = [
+export type ProductSeed = {
+  slug: string;
+  name: string;
+  category:
+    | "CARTE"
+    | "ILLUSTRATION_COULEUR"
+    | "ILLUSTRATION_NB"
+    | "LIVRE_COLORIAGE";
+  priceCents: number;
+  imageUrl: string;
+  size: string;
+  stock: number | null;
+  isLimited: boolean;
+  /** Photos supplémentaires, affichées après la photo principale */
+  productImage?: string[];
+};
+
+
+
+export const products: ProductSeed[] = [
   {
     slug: "cerf-de-noel",
     name: "Cerf de Noël",
@@ -410,13 +429,18 @@ export const products = [
     isLimited: true,
   },
   {
-    slug: "livre-de-coloriage",
-    name: "Livre de Coloriage",
+    slug: "les-animaux-de-la-foret",
+    name: "Les Animaux de la Forêt",
     category: "LIVRE_COLORIAGE",
     priceCents: 3000,
-    imageUrl: "/images/livre-coloriage/IMG_5548.jpeg",
+    imageUrl: "/images/livre-de-coloriage/les-animaux-de-la-foret/couverture.jpeg",
     size: "21x25cm",
     stock: null,
     isLimited: true,
+    productImage: [
+      "/images/livre-de-coloriage/les-animaux-de-la-foret/ours.jpeg",
+      "/images/livre-de-coloriage/les-animaux-de-la-foret/couverture-alicia.jpeg",
+      "/images/livre-de-coloriage/les-animaux-de-la-foret/lievre.jpeg",
+    ],
   }
-] as const;
+];

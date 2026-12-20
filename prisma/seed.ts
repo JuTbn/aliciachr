@@ -9,23 +9,37 @@ import { seedPortfolio } from "./seed-portfolio";
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
-async function seedProducts() {
-  const missing = products.filter(
-    (p) => !fs.existsSync(path.join(process.cwd(), "public", p.imageUrl))
-  );
-  if (missing.length > 0) {
-    console.warn("⚠️ Images de produits introuvables :");
-    missing.forEach((p) => console.warn("  -", p.imageUrl));
-  }
+const exists = (publicPath: string) =>
+  fs.existsSync(path.join(process.cwd(), "public", publicPath));
 
-  for (const p of products) {
+async function seedProducts() {
+  let withExtras = 0;
+
+  for (const { productImage = [], ...data } of products) {
+    // Signale les fichiers introuvables (photo principale et supplémentaires)
+    const missing = [data.imageUrl, ...productImage].filter((f) => !exists(f));
+    if (missing.length > 0) {
+      console.warn(`⚠️ Produit "${data.slug}", images introuvables :`);
+      missing.forEach((f) => console.warn("  -", f));
+    }
+
+    // On n'enregistre que les photos supplémentaires qui existent vraiment
+    const images = productImage
+      .filter(exists)
+      .map((url, position) => ({ url, position }));
+    if (images.length > 0) withExtras++;
+
     await prisma.product.upsert({
-      where: { slug: p.slug },
-      update: p,
-      create: p,
+      where: { slug: data.slug },
+      // Les photos supplémentaires sont recréées à chaque seed : pas de doublons
+      update: { ...data, images: { deleteMany: {}, create: images } },
+      create: { ...data, images: { create: images } },
     });
   }
-  console.log(`${products.length} produits insérés`);
+
+  console.log(
+    `${products.length} produits insérés (${withExtras} avec des photos supplémentaires)`
+  );
 }
 
 async function main() {

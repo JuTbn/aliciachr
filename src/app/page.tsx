@@ -115,7 +115,7 @@ export default function HomePage() {
       {/* 4. Livre de coloriage */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-[3fr_2fr] md:py-44">
         <Image
-          src="/images/livre-coloriage/IMG_5542.jpeg"
+          src="/images/livre-de-coloriage/les-animaux-de-la-foret/couverture-alicia.jpeg"
           alt="Couverture ouverte du livre de coloriage avec Alicia cachée derrière"
           width={1200}
           height={840}
@@ -147,7 +147,7 @@ export default function HomePage() {
 
           <div className="mt-8 text-right">
             <ButtonLink
-              href="/catalogue/livre-de-coloriage"
+              href="/catalogue/les-animaux-de-la-foret"
               backgroundImage="/images/boutons/btn-3.jpg"
               className="font-serif text-2xl font-bold sm:text-4xl"
             >
