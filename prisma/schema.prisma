@@ -60,21 +60,22 @@ model Order {
 
 
 model Product {
-  id          Int         @id @default(autoincrement())
-  slug        String      @unique
-  name        String
-  description String?
-  category    Category
-  priceCents  Int
-  imageUrl    String
-  images      ProductImage[]
-  stock       Int?
-  isLimited   Boolean     @default(false)
-  size        String?
-  pageCount   Int?
-  theme       String?
-  createdAt   DateTime    @default(now())
-  orderItems  OrderItem[]
+  id            Int         @id @default(autoincrement())
+  slug          String      @unique
+  name          String
+  description   String?
+  category      Category
+  priceCents    Int
+  imageUrl      String
+  images        ProductImage[]
+  stock         Int?
+  initialStock  Int? 
+  isLimited     Boolean     @default(false)
+  size          String?
+  pageCount     Int?
+  theme         String?
+  createdAt     DateTime    @default(now())
+  orderItems    OrderItem[]
 }
 
 

@@ -10,6 +10,7 @@ export type ProductSeed = {
   imageUrl: string;
   size: string;
   stock: number | null;
+  initialStock?: number;
   isLimited: boolean;
   description?: string;
   productImage?: string[];
@@ -27,7 +28,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/cerf-de-noel.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "chouette-de-noel",
@@ -37,7 +38,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/chouette-de-noel.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "ecureuil-de-noel",
@@ -47,7 +48,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/ecureuil-de-noel.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "renard-de-noel",
@@ -57,7 +58,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/renard-de-noel.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "mesange-de-noel",
@@ -67,7 +68,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/mesange-de-noel.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "lapin-de-paques",
@@ -77,7 +78,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/lapin-de-paques.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "poussin-de-paques",
@@ -87,7 +88,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/poussin-de-paques.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "les-renards-amoureux-v",
@@ -97,7 +98,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/les-renards-amoureux-v.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "les-renards-amoureux-r",
@@ -107,7 +108,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/les-renards-amoureux-r.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "la-mouette-matelot-couleur",
@@ -117,7 +118,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/cartes/la-mouette-matelot-couleur.jpg",
     size: "A6",
     stock: null,
-    isLimited: true,
+    isLimited: false,
   },
   {
     slug: "affiche-inka-v",
@@ -127,6 +128,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/affiche-inka-v.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -137,6 +139,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/affiche-inka-o.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -147,6 +150,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/baleine-lunaire-g.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -157,6 +161,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/baleine-lunaire-j.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -167,6 +172,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/baleine-lunaire-b.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -177,6 +183,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/dahlia.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -187,6 +194,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/farniente-s.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -197,6 +205,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/farniente-o.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -207,6 +216,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/farniente-v.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -217,6 +227,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/l-aigle-royal.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -227,6 +238,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/le-herisson-printanier.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -237,6 +249,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/le-rouge-gorge-printanier.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -247,6 +260,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/l-elephant-biker.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -257,6 +271,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/tournesol-b.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -267,6 +282,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_couleur/tournesol-v.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -277,6 +293,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-chouette-des-montagnes.jpg",
     size: "A4",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -287,6 +304,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-chouette-effraie.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -297,6 +315,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-fougere-ammonite.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -307,6 +326,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-girafe-aventuriere.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -317,6 +337,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-loutre.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -327,6 +348,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-mouette-matelot-nb.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -337,6 +359,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-raie-manta.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -347,6 +370,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/la-salamandre.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -357,6 +381,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/l-abeille.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -367,6 +392,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/l-arbre.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -377,6 +403,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/le-coleoptere.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -387,6 +414,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/le-papillon.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -397,6 +425,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/le-petit-rat.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -407,6 +436,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/l-ecorce.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -427,6 +457,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/illustrations_nb/le-corbeau-chrysantheme.jpg",
     size: "A5",
     stock: 10,
+    initialStock: 10,
     isLimited: true,
   },
   {
@@ -437,7 +468,7 @@ export const products: ProductSeed[] = [
     imageUrl: "/images/livre-de-coloriage/les-animaux-de-la-foret/couverture.jpeg",
     size: "21x25cm",
     stock: null,
-    isLimited: true,
+    isLimited: false,
     description: "Ce livre de coloriage à visée ludique et pédagogique permettra aux petits comme aux grands d’en apprendre davantage sur les animaux à colorier. Il contient 10 animaux : chouette effraie, hérisson, cerf, renard, ours, loup, lièvre, pic épeiche, lynx et mésange bleue.",
     productImage: [
       "/images/livre-de-coloriage/les-animaux-de-la-foret/ours.jpeg",

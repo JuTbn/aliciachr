@@ -84,19 +84,19 @@ async function ProductContent({
           <p className="mt-10 max-w-xl text-2xl">{product.description}</p>
         )}
 
-        <dl className="mt-10 space-y-2 text-2xl">
+               <dl className="mt-10 space-y-2 text-2xl">
           {product.size && (
             <div className="flex gap-3">
               <dt>Format :</dt>
               <dd>{product.size}</dd>
             </div>
           )}
-          {product.isLimited && product.stock !== null && !soldOut && (
+          {product.isLimited && product.initialStock !== null && (
             <div className="flex gap-3">
               <dt>Série limitée :</dt>
               <dd>
-                {product.stock} exemplaire{product.stock > 1 ? "s" : ""}{" "}
-                restant{product.stock > 1 ? "s" : ""}
+                {product.initialStock} exemplaire
+                {product.initialStock > 1 ? "s" : ""}
               </dd>
             </div>
           )}
