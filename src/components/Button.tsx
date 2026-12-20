@@ -1,34 +1,27 @@
-
 import Link from "next/link";
+
+type Props = {
+  href: string;
+  children: React.ReactNode;
+  backgroundImage?: string;
+  className?: string;
+};
 
 export function ButtonLink({
   href,
   children,
   backgroundImage,
   className = "",
-}: {
-  href: string;
-  children: React.ReactNode;
-  backgroundImage: string;
-  className?: string;
-}) {
+}: Props) {
   return (
     <Link
       href={href}
-      className={`group relative isolate inline-flex items-center justify-center overflow-hidden px-10 py-4 text-3xl font-semibold ${className}`}
+      className={`inline-block bg-shelf bg-cover bg-center px-3 py-1.5 transition-opacity hover:opacity-80 md:px-6 md:py-2 ${className}`}
+      style={
+        backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined
+      }
     >
-      {/* Image de fond */}
-      <span
-        className="absolute inset-0 -z-10 scale-100 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
-        style={{
-          backgroundImage: `url('${backgroundImage}')`,
-        }}
-      />
-
-      {/* Texte */}
-      <span className="relative">
-        {children}
-      </span>
+      {children}
     </Link>
   );
 }

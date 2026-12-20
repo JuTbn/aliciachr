@@ -41,7 +41,7 @@ export default function AddToCartButton({
         type="button"
         onClick={handleClick}
         disabled={soldOut || atMax}
-        className="bg-cover bg-center px-10 py-3 text-4xl font-bold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
+        className="bg-cover bg-center px-3 py-1.5 md:px-6 md:py-2 text-4xl font-bold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
         style={{ backgroundImage: `url(${texture})` }}
       >
         {soldOut ? "Épuisé" : atMax ? "Maximum atteint" : "Ajouter au panier"}

@@ -38,7 +38,34 @@ body {
 
 
 
+/* ---------- Titre des tuiles du portfolio ---------- */
 
+/* Ordinateur : le titre apparaît au survol ou au focus clavier */
+.tile-title {
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.group:hover > .tile-title,
+.group:focus-visible > .tile-title {
+  opacity: 1;
+}
+
+/* Écran tactile (pas de survol) : titre toujours visible, en bas de la photo */
+@media (hover: none) {
+  .tile-title {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 55%);
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-title {
+    transition: none;
+  }
+}
 
 
 
