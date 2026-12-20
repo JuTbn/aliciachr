@@ -13,7 +13,7 @@ export default function CategoryStack({ href, label, backSrc, frontSrc }: Props)
   return (
     <Link href={href} className="group block text-center">
       <div className="relative h-64">
-        <div className="absolute inset-x-0 bottom-0 h-8 bg-shelf" />
+        <div className="absolute bottom-0 left-1/2 h-8 w-100 -translate-x-1/2 bg-shelf sm:inset-x-0 sm:left-0 sm:w-auto sm:translate-x-0" />
 
         <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-end transition-transform group-hover:-translate-y-1">
           <div className="relative -mr-10 h-62 w-46 -rotate-6 bg-white shadow-md transition-transform hover:-translate-y-1">

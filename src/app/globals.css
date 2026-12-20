@@ -56,34 +56,62 @@ body {
 
 /* ---------- Animations de la bannière ---------- */
 
-@keyframes arriveGauche {
-  from { transform: translateX(-100%); opacity: 0; }
-  to   { transform: translateX(0);     opacity: 1; }
+/* Même courbe que l'ouverture du menu : départ vif, arrivée douce */
+:root {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes arriveDroite {
-  from { transform: translateX(100%); opacity: 0; }
-  to   { transform: translateX(0);    opacity: 1; }
+/* Un seul mouvement ; chaque élément règle sa direction avec --from.
+   Une valeur négative vient de la gauche, une valeur positive de la droite. */
+@keyframes glisse {
+  from {
+    transform: translateX(var(--from, 0));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 @keyframes monteDepuisLeBas {
-  from { transform: translateY(60px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Chaque classe = un élément de la bannière */
-.hero-ecorce     { animation: arriveGauche 1.4s ease-out both; }
-.hero-champignon { animation: arriveDroite 1.4s ease-out both; }
-.hero-chouette   { animation: arriveGauche 1s ease-out 1.2s both; }
-.hero-renard     { animation: arriveDroite 1s ease-out 1.4s both; }
-.hero-nom        { animation: monteDepuisLeBas 1s ease-out 1.9s both; }
+/* "both" : l'élément reste invisible pendant son délai, puis garde l'état final */
+.hero-ecorce {
+  --from: 100%; /* arrive depuis le bord droit */
+  animation: glisse 1.6s var(--ease-reveal) both;
+}
+.hero-champignon {
+  --from: -100%; /* arrive depuis le bord gauche */
+  animation: glisse 1.6s var(--ease-reveal) both;
+}
+.hero-renard {
+  --from: 45%; /* arrive de la droite, plus court et plus vif */
+  animation: glisse 1.1s var(--ease-reveal) 0.8s both;
+}
+.hero-chouette {
+  --from: -45%;
+  animation: glisse 1.1s var(--ease-reveal) 1s both;
+}
+.hero-nom {
+  animation: monteDepuisLeBas 1s var(--ease-reveal) 1.5s both;
+}
 
-/* Pas d'animation si la personne les a désactivées dans son système */
+/* Respecte le réglage « réduire les animations » du système */
 @media (prefers-reduced-motion: reduce) {
   .hero-ecorce,
   .hero-champignon,
-  .hero-chouette,
   .hero-renard,
+  .hero-chouette,
   .hero-nom {
     animation: none;
   }

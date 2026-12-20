@@ -86,11 +86,11 @@ export default function Hero() {
 
       {/* Texte au milieu */}
       <p
-        className="absolute z-30 whitespace-nowrap font-serif font-normal"
+        className="hero-nom absolute z-30 whitespace-nowrap font-serif font-normal"
         style={{
             left: "30%",
             top: "60%",
-            fontSize: "clamp(10rem, 6.5vw, 5rem)",
+            fontSize: "clamp(1.5rem, 9vw, 10rem)",
             lineHeight: 1,
         }}
         >
