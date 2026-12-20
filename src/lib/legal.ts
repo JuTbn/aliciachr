@@ -10,12 +10,12 @@ export const SELLER = {
   vatMention:
     "TVA non applicable, article 293 B du CGI",
   publicationDirector: "Alicia Charrier",
-  developer: "Juilen Toubon",
+  developer: "Julien Toubon",
   host:
     "[À compléter : hébergeur du site (nom, adresse, téléphone), selon la mise en ligne]",
   database:
     "[À compléter : hébergeur de la base de données, ex. Neon ou Supabase]",
-  processingDelay: "[À compléter : Délai de préparation, ex. 5 jours ouvrés]",
+  processingDelay: "Délai de préparation 5 jours ouvrés",
   carrier: "La Poste (lettre suivie)",
   contactMessagesRetention:
     "Durée de conservation des messages pendant 1 an",

@@ -6,7 +6,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/cerf-de-noel.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -16,7 +16,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/chouette-de-noel.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -26,7 +26,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/ecureuil-de-noel.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -36,7 +36,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/renard-de-noel.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -46,7 +46,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/mesange-de-noel.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -56,7 +56,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/lapin-de-paques.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -66,7 +66,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/poussin-de-paques.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -76,7 +76,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/les-renards-amoureux-v.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -86,7 +86,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/les-renards-amoureux-r.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -96,7 +96,7 @@ export const products = [
     priceCents: 500,
     imageUrl: "/images/cartes/la-mouette-matelot-couleur.jpg",
     size: "A6",
-    stock: 10,
+    stock: null,
     isLimited: true,
   },
   {
@@ -416,7 +416,7 @@ export const products = [
     priceCents: 3000,
     imageUrl: "/images/livre-coloriage/IMG_5548.jpeg",
     size: "21x25cm",
-    stock: 10,
+    stock: null,
     isLimited: true,
   }
 ] as const;

@@ -75,13 +75,6 @@ export default function MentionsLegalesPage() {
           .
         </p>
       </Section>
-
-      <Section title="Médiation de la consommation">
-        <p>
-          En cas de litige, le consommateur peut recourir gratuitement au
-          médiateur de la consommation suivant : <Fill value={SELLER.mediator} />
-        </p>
-      </Section>
     </LegalPage>
   );
 }

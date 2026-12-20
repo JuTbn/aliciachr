@@ -184,7 +184,6 @@ export default function CgvPage() {
           Toute réclamation peut être adressée au Vendeur par e-mail à{" "}
           <Fill value={SELLER.email} />. À défaut de solution amiable, le Client
           peut recourir gratuitement au médiateur de la consommation :{" "}
-          <Fill value={SELLER.mediator} />
         </p>
       </Section>
 

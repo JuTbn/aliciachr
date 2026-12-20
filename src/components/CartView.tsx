@@ -54,7 +54,7 @@ export default function CartView() {
             backgroundImage={TEXTURE}
             className="text-4xl font-bold font-serif"
           >
-            Catalogue
+            Mes créations
           </ButtonLink>
         </div>
       </div>

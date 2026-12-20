@@ -170,7 +170,6 @@ export const projects: ProjectSeed[] = [
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-1-salle-A5.jpg",
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-2-patio-279-O.jpg",
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-3-escaliers-arsenal.jpg",
-      "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-3-escaliers-arsenal.jpg",
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-4-angle-ecole.jpg",
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-5-fox-coffee.jpg",
       "/images/portfolio/projets_artistiques/notations-sonores/paysage-sonore-6-st-pierre-aux-nonnains.jpg",

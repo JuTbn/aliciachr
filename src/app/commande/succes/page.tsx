@@ -88,10 +88,10 @@ async function Confirmation({
       </p>
       {/* TODO : envoyer un e-mail de confirmation (Resend) */}
       <Link
-        href="/catalogue"
+        href="/"
         className="mt-10 inline-block text-2xl underline underline-offset-4"
       >
-        Retour au catalogue
+        Retour à l&apos;accueil
       </Link>
     </>
   );
