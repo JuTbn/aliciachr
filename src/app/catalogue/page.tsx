@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
-import { ButtonLink } from "@/components/Button";
+import FilterLink from "@/components/FilterLink";
 import TextureTitle from "@/components/TextureTitle";
 
 const CATEGORIES = {
@@ -42,9 +41,12 @@ export default function CataloguePage({
       {/* En-tête */}
       <header className="grid items-center gap-10 md:grid-cols-[2fr_1fr]">
         <div>
-          <h1 className="font-serif text-5xl font-normal leading-tight md:text-7xl">
+          <TextureTitle
+            as="h1"
+            className="font-serif text-5xl font-normal leading-tight md:text-7xl"
+          >
             Mes créations
-          </h1>
+          </TextureTitle>
           <p className="mt-8 max-w-4xl font-serif text-2xl font-normal">
             Vous pouvez retrouver tous mes dessins en vente ici ! Ces dessins
             sont des séries limitées. Une fois la série complètement vendue,
@@ -95,7 +97,7 @@ async function CatalogueContent({
       <nav aria-label="Catégories" className="mt-20">
         <p className="mb-4 font-serif text-xl">Catégorie</p>
         <ul className="flex flex-wrap items-center gap-4">
-          <FilterLink href="/catalogue" active={!activeKey}>
+          <FilterLink href="/catalogue" active={!activeKey} scroll={false}>
             Toutes
           </FilterLink>
           {(Object.keys(CATEGORIES) as CategoryKey[]).map((key) => (
@@ -103,6 +105,7 @@ async function CatalogueContent({
               key={key}
               href={`/catalogue?categorie=${key}`}
               active={activeKey === key}
+              scroll={false}
             >
               {CATEGORIES[key].filter}
             </FilterLink>
@@ -130,42 +133,5 @@ async function CatalogueContent({
         </div>
       )}
     </>
-  );
-}
-
-function FilterLink({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: React.ReactNode;
-}) {
-  // Filtre actif : bouton texturé, comme sur la page d'accueil
-  if (active) {
-    return (
-      <li>
-        <ButtonLink
-          href={href}
-          backgroundImage="/images/boutons/btn-2.jpg"
-          className="font-serif text-2xl font-bold"
-        >
-          {children}
-        </ButtonLink>
-      </li>
-    );
-  }
-
-  // Filtres inactifs : simple cadre fin
-  return (
-    <li>
-      <Link
-        href={href}
-        className="inline-block border border-shelf px-6 py-2 font-serif text-2xl text-stone transition-colors hover:border-ink hover:text-ink"
-      >
-        {children}
-      </Link>
-    </li>
   );
 }

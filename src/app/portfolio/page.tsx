@@ -3,10 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import TextureTitle from "@/components/TextureTitle";
+import FilterLink from "@/components/FilterLink";
 import { PORTFOLIO_CATEGORIES, type PortfolioKey } from "@/lib/portfolio";
-
-// Remplace par une texture PNG à bords déchirés (fond transparent)
-const FILTER_TEXTURE = "/images/boutons/btn-1.jpg";
 
 // « Tous » en premier, puis les cinq rubriques
 const FILTERS: { key: PortfolioKey | null; label: string }[] = [
@@ -67,28 +65,17 @@ async function PortfolioContent({
   return (
     <>
       <nav aria-label="Rubriques du portfolio" className="mt-16">
-        <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
-          {FILTERS.map(({ key, label }) => {
-            const active = key === activeKey;
-            return (
-              <li key={key ?? "tous"}>
-                <Link
-                  href={key ? `/portfolio?categorie=${key}` : "/portfolio"}
-                  // Évite de remonter en haut de page à chaque changement de filtre
-                  scroll={false}
-                  aria-current={active ? "true" : undefined}
-                  className={`inline-block bg-cover bg-center px-10 py-4 text-2xl transition-opacity ${
-                    active
-                      ? "font-bold underline underline-offset-4"
-                      : "hover:opacity-70"
-                  }`}
-                  style={{ backgroundImage: `url(${FILTER_TEXTURE})` }}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
+        <ul className="flex flex-wrap items-center gap-4">
+          {FILTERS.map(({ key, label }) => (
+            <FilterLink
+              key={key ?? "tous"}
+              href={key ? `/portfolio?categorie=${key}` : "/portfolio"}
+              active={key === activeKey}
+              scroll={false}
+            >
+              {label}
+            </FilterLink>
+          ))}
         </ul>
       </nav>
 
@@ -119,7 +106,10 @@ async function PortfolioContent({
                   sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute inset-0 flex items-end bg-black/40 p-4 text-3xl text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span
+                  aria-hidden="true"
+                  className="tile-title absolute inset-0 flex items-end p-4 text-3xl leading-tight text-white"
+                >
                   {p.title}
                 </span>
               </Link>
@@ -139,7 +129,7 @@ async function ExperienceList() {
   });
 
   const groups = [
-    { kind: "EXPERIENCE", heading: "Autres expériences" },
+    { kind: "EXPERIENCE", heading: "Expériences" },
     { kind: "STAGE", heading: "Stages" },
   ] as const;
 
