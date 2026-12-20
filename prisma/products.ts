@@ -11,8 +11,9 @@ export type ProductSeed = {
   size: string;
   stock: number | null;
   isLimited: boolean;
-  /** Photos supplémentaires, affichées après la photo principale */
+  description?: string;
   productImage?: string[];
+  
 };
 
 
@@ -437,6 +438,7 @@ export const products: ProductSeed[] = [
     size: "21x25cm",
     stock: null,
     isLimited: true,
+    description: "Ce livre de coloriage à visée ludique et pédagogique permettra aux petits comme aux grands d’en apprendre davantage sur les animaux à colorier. Il contient 10 animaux : chouette effraie, hérisson, cerf, renard, ours, loup, lièvre, pic épeiche, lynx et mésange bleue.",
     productImage: [
       "/images/livre-de-coloriage/les-animaux-de-la-foret/ours.jpeg",
       "/images/livre-de-coloriage/les-animaux-de-la-foret/couverture-alicia.jpeg",
